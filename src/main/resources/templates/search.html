@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Simple Google CSE Search</title>
+    <style>
+        body{font-family: Arial, Helvetica, sans-serif; margin: 2rem}
+        input[type=text]{width: 60%; padding: .5rem}
+        button{padding: .5rem .8rem}
+        .result{margin-top:1rem}
+        .item{margin-bottom:.8rem}
+    </style>
+</head>
+<body>
+    <h2>Google CSE Search</h2>
+
+    <form method="get" th:action="@{/search}">
+        <input type="text" name="q" placeholder="Enter search term" th:value="${query}" />
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="result" th:if="${results}">
+        <h3 th:text="'Results for: ' + ${query}"></h3>
+        <div th:each="entry : ${results.entrySet()}" class="item">
+            <a th:href="${entry.value}" th:text="${entry.key}" target="_blank"></a>
+            <div><small th:text="${entry.value}"></small></div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(results)} and ${query} != ''">
+        <p>No results (Google CSE might be disabled or missing config).</p>
+    </div>
+
+</body>
+</html>
